@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCA Pneus - Planejamento Estratégico 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f5f5f4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #444;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #dc2626;
+        }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .active-month {
+            background-color: #dc2626; /* Red-600 */
+            color: white;
+            border-color: #dc2626;
+        }
+
+        .sca-gradient-red {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+        }
+    </style>
+    <!-- Chosen Palette: SCA Pneus Identity. Primary: Red-600. Secondary: Black (Stone-950). Background: Stone-50. -->
+    <!-- Application Structure Plan: 
+         1. Header: Integrated Logo slot and 18-year anniversary tagline with black/red theme.
+         2. Navigation: Sticky sub-nav highlighting active sections in Red.
+         3. Brand Positioning: Visual cards showing the split between Black (Authority) and Red (Retail).
+         4. Content Mix: Chart.js updated to SCA colors (Red, Black, Grey).
+         5. Traffic Funnels: Side-by-side strategy breakdown for Meta Ads 2026.
+         6. Seasonal Calendar: 12-month interactive grid for campaign planning.
+    -->
+    <!-- Visualization & Content Choices:
+         - Visual Contrast: Red for "Retail" and Black for "Authority" to match branding.
+         - Charts: Doughnut using SCA palette for brand consistency.
+         - Iconography: Unicode symbols to avoid SVG dependencies.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans antialiased selection:bg-red-100">
+
+    <!-- Header -->
+    <header class="bg-black text-stone-50 py-10 px-4 sm:px-6 lg:px-8 border-b-8 border-red-600">
+        <div class="max-w-7xl mx-auto text-center">
+            <!-- Logo Area -->
+            <div class="mb-4 flex flex-col items-center">
+                <!-- Logo SCA Pneus -->
+                <img src="LOGO HORIZONTAL SCA PNEUS.png" alt="SCA Pneus" class="h-24 md:h-28 mb-4 object-contain">
+                <h2 class="text-red-500 font-bold text-lg md:text-xl tracking-wide uppercase">
+                    SCA Pneus e Rodas há 18 anos, rodando com você e por você.
+                </h2>
+            </div>
+            
+            <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl mb-2 mt-6">
+                Planejamento Estratégico <span class="text-red-600">2026</span>
+            </h1>
+            <p class="mt-4 text-sm text-stone-400 font-light uppercase tracking-widest">
+                Nova Estratégia • Reposicionamento • Tráfego Pago
+            </p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-stone-100/90 backdrop-blur-md border-b border-stone-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-center space-x-4 sm:space-x-8 py-4 overflow-x-auto whitespace-nowrap">
+                <button onclick="scrollToSection('branding')" class="text-sm font-bold hover:text-red-600 transition-colors uppercase tracking-tight">Posicionamento</button>
+                <button onclick="scrollToSection('content')" class="text-sm font-bold hover:text-red-600 transition-colors uppercase tracking-tight">Conteúdo</button>
+                <button onclick="scrollToSection('traffic')" class="text-sm font-bold hover:text-red-600 transition-colors uppercase tracking-tight">Tráfego Pago</button>
+                <button onclick="scrollToSection('calendar')" class="text-sm font-bold hover:text-red-600 transition-colors uppercase tracking-tight">Calendário</button>
+                <button onclick="scrollToSection('execution')" class="text-sm font-bold hover:text-red-600 transition-colors uppercase tracking-tight">Execução</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
+
+        <!-- Intro Text -->
+        <section class="text-center max-w-3xl mx-auto">
+            <h2 class="text-2xl font-bold text-black mb-4 uppercase tracking-tighter">O Próximo Nível</h2>
+            <p class="text-lg text-stone-600 leading-relaxed">
+                Após 18 anos de sucesso, a SCA Pneus inicia um novo capítulo. Este painel detalha como vamos profissionalizar a comunicação, 
+                utilizando a imagem da Silvana estrategicamente para autoridade, enquanto as promoções focam em performance técnica e comercial.
+            </p>
+        </section>
+
+        <!-- Section 1: Branding Positioning -->
+        <section id="branding" class="scroll-mt-24">
+            <div class="mb-8 border-l-8 border-red-600 pl-4">
+                <h3 class="text-3xl font-black text-black uppercase">1. Nova Diretriz de Imagem</h3>
+                <p class="mt-2 text-stone-600">
+                    Diferenciação visual: Preto para o Institucional, Vermelho para o Varejo.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Authority Card -->
+                <div class="bg-white rounded-xl shadow-xl overflow-hidden border border-stone-100 card-hover group">
+                    <div class="bg-black p-6 text-center">
+                        <span class="text-4xl mb-2 block">👩‍💼</span>
+                        <h4 class="text-2xl font-bold text-stone-50 uppercase tracking-tighter">A Autoridade (Silvana)</h4>
+                        <p class="text-stone-400 text-xs mt-2 font-bold italic tracking-widest uppercase">Estratégico / Confiança</p>
+                    </div>
+                    <div class="p-8 border-t-4 border-black">
+                        <p class="text-stone-600 mb-6 italic">
+                            A imagem da proprietária é o nosso "Selo de 18 Anos". Deve ser usada em momentos que pedem segurança e credibilidade.
+                        </p>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <span class="bg-black text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] mr-3 mt-1 font-bold">✓</span>
+                                <div>
+                                    <strong class="block text-black">Momentos Institucionais</strong>
+                                    <span class="text-sm text-stone-500">Aniversário da empresa, celebrações com a equipe e gestão.</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-black text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] mr-3 mt-1 font-bold">✓</span>
+                                <div>
+                                    <strong class="block text-black">Segurança Familiar</strong>
+                                    <span class="text-sm text-stone-500">A Silvana dando dicas sobre como proteger quem você ama na estrada.</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-black text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] mr-3 mt-1 font-bold">✓</span>
+                                <div>
+                                    <strong class="block text-black">Endosso de Qualidade</strong>
+                                    <span class="text-sm text-stone-500">Depoimentos e parcerias com fornecedores de elite.</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Retail Card -->
+                <div class="bg-white rounded-xl shadow-xl overflow-hidden border border-stone-100 card-hover group">
+                    <div class="sca-gradient-red p-6 text-center">
+                        <span class="text-4xl mb-2 block">🛞</span>
+                        <h4 class="text-2xl font-bold text-white uppercase tracking-tighter">Varejo & Operação</h4>
+                        <p class="text-red-100 text-xs mt-2 font-bold italic tracking-widest uppercase">Comercial / Performance</p>
+                    </div>
+                    <div class="p-8 border-t-4 border-red-600">
+                        <p class="text-stone-600 mb-6 italic">
+                            Foco total no produto e na oferta. O cliente deve ver a roda, o pneu e o serviço em detalhe.
+                        </p>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <span class="bg-red-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] mr-3 mt-1 font-bold">➤</span>
+                                <div>
+                                    <strong class="block text-red-600">Foco em Promoções</strong>
+                                    <span class="text-sm text-stone-500">Ofertas da semana, condições de parcelamento e brindes.</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-red-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] mr-3 mt-1 font-bold">➤</span>
+                                <div>
+                                    <strong class="block text-red-600">Bastidores Técnicos</strong>
+                                    <span class="text-sm text-stone-500">Processo de montagem, balanceamento 3D e limpeza de rodas.</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-red-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] mr-3 mt-1 font-bold">➤</span>
+                                <div>
+                                    <strong class="block text-red-600">Dicas Práticas</strong>
+                                    <span class="text-sm text-stone-500">Manutenções rápidas, cuidados com as rodas e durabilidade.</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Content Strategy -->
+        <section id="content" class="scroll-mt-24">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5">
+                    <div class="mb-6 border-l-8 border-red-600 pl-4">
+                        <h3 class="text-3xl font-black text-black uppercase">2. Mix de Conteúdo</h3>
+                        <p class="mt-2 text-stone-600">
+                            A utilidade vende mais que a trend. Focaremos no conteúdo que o cliente salva para ver depois.
+                        </p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg border-2 border-stone-100" id="content-details">
+                        <h4 class="text-xl font-black text-red-600 mb-2 uppercase tracking-tight" id="chart-title">Educativo (60%)</h4>
+                        <p class="text-stone-600 leading-relaxed" id="chart-desc">
+                            Resolução de problemas. "Como ler o pneu?", "A hora certa de alinhar". Conteúdo que gera valor real antes de pedir a venda.
+                        </p>
+                        <div class="mt-6 p-4 bg-stone-900 rounded-lg text-xs text-stone-300 font-bold uppercase tracking-widest">
+                            💡 Clique no gráfico para alternar as categorias.
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 flex flex-col items-center">
+                    <div class="chart-container">
+                        <canvas id="contentChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Traffic Funnels -->
+        <section id="traffic" class="scroll-mt-24 bg-black -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-20 text-white">
+            <div class="max-w-7xl mx-auto">
+                <div class="mb-14 text-center">
+                    <h3 class="text-4xl font-black uppercase tracking-tighter mb-4">3. Tráfego Pago <span class="text-red-600">(Meta Ads)</span></h3>
+                    <p class="mt-2 text-stone-400 max-w-2xl mx-auto">
+                        Motor de vendas de 2026. Campanhas agressivas de conversão e campanhas constantes de lembrança de marca.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-10 max-w-5xl mx-auto">
+                    <!-- Funnel A -->
+                    <div class="bg-stone-900 p-8 rounded-2xl shadow-2xl border-l-8 border-red-600 relative overflow-hidden group">
+                        <div class="absolute -right-4 -top-4 bg-red-600/10 w-24 h-24 rounded-full transition-transform group-hover:scale-150 duration-500"></div>
+                        <h4 class="text-2xl font-black text-white mb-4 uppercase">Crescimento de Base</h4>
+                        <p class="text-sm font-bold text-red-600 uppercase tracking-widest mb-8">Foco: Novos Seguidores</p>
+                        
+                        <div class="space-y-6">
+                            <div class="border-b border-stone-800 pb-4">
+                                <h5 class="font-bold text-stone-200 text-xs uppercase mb-1">🎯 Segmentação</h5>
+                                <p class="text-stone-400 text-sm italic">Público local + Interesse em Veículos e Acessórios.</p>
+                            </div>
+                            <div class="border-b border-stone-800 pb-4">
+                                <h5 class="font-bold text-stone-200 text-xs uppercase mb-1">🎬 Criativo (Autoridade)</h5>
+                                <p class="text-stone-400 text-sm">Vídeos da Silvana com dicas úteis e rápidas de segurança.</p>
+                            </div>
+                            <div class="pt-2">
+                                <h5 class="font-bold text-stone-200 text-xs uppercase mb-1">📢 Gancho</h5>
+                                <p class="text-stone-300 text-sm">"SCA Pneus: 18 anos cuidando da sua família. Siga para ofertas."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Funnel B -->
+                    <div class="bg-white p-8 rounded-2xl shadow-2xl border-l-8 border-stone-900 relative overflow-hidden group">
+                        <div class="absolute -right-4 -top-4 bg-stone-100 w-24 h-24 rounded-full transition-transform group-hover:scale-150 duration-500"></div>
+                        <h4 class="text-2xl font-black text-black mb-4 uppercase">Vendas Diretas</h4>
+                        <p class="text-sm font-bold text-red-600 uppercase tracking-widest mb-8">Foco: WhatsApp Leads</p>
+                        
+                        <div class="space-y-6">
+                            <div class="border-b border-stone-100 pb-4">
+                                <h5 class="font-bold text-stone-500 text-xs uppercase mb-1">🎯 Segmentação</h5>
+                                <p class="text-stone-600 text-sm italic">Público de Engajamento + Lookalike de Clientes.</p>
+                            </div>
+                            <div class="border-b border-stone-100 pb-4">
+                                <h5 class="font-bold text-stone-500 text-xs uppercase mb-1">🎬 Criativo (Varejo)</h5>
+                                <p class="text-stone-600 text-sm">Fotos reais de pneus/rodas com selo de preço e condições.</p>
+                            </div>
+                            <div class="pt-2">
+                                <h5 class="font-bold text-stone-500 text-xs uppercase mb-1">📢 Gancho</h5>
+                                <p class="text-stone-900 text-sm font-bold italic">"Garanta seu orçamento agora e parcele em até 10x."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Seasonal Calendar -->
+        <section id="calendar" class="scroll-mt-24">
+            <div class="mb-10 border-l-8 border-red-600 pl-4 flex flex-col md:flex-row md:justify-between md:items-end">
+                <div>
+                    <h3 class="text-3xl font-black text-black uppercase tracking-tighter">4. Calendário 2026</h3>
+                    <p class="mt-2 text-stone-600">Picos de investimento baseados na sazonalidade automotiva.</p>
+                </div>
+                <div class="mt-4 md:mt-0 text-red-600 font-black text-xs uppercase tracking-widest">
+                    Seleção Mensal
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8">
+                <!-- Month Grid -->
+                <div class="lg:col-span-4 grid grid-cols-3 gap-3" id="month-grid">
+                    <!-- Buttons injected via JS -->
+                </div>
+
+                <!-- Detail Card -->
+                <div class="lg:col-span-8 bg-white rounded-3xl shadow-2xl border-2 border-stone-100 p-10 flex flex-col justify-center min-h-[350px] transition-all duration-300 relative overflow-hidden" id="calendar-detail-card">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-stone-50 rounded-bl-full -z-10"></div>
+                    <div class="flex items-center mb-6">
+                        <div class="bg-black text-white w-16 h-16 rounded-2xl flex items-center justify-center text-4xl shadow-lg" id="cal-icon">🏖️</div>
+                        <div class="ml-6">
+                            <h4 class="text-4xl font-black text-black uppercase tracking-tighter" id="cal-month">Janeiro</h4>
+                            <span class="inline-block px-4 py-1 rounded-full text-xs font-black uppercase bg-red-600 text-white mt-2" id="cal-event">Férias de Verão</span>
+                        </div>
+                    </div>
+                    <hr class="border-stone-100 my-6">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h5 class="text-xs font-black text-stone-400 uppercase tracking-widest mb-2">Foco do Criativo</h5>
+                            <p class="text-2xl text-black font-bold leading-tight" id="cal-focus">Revisão pré-viagem (Segurança).</p>
+                        </div>
+                        <div class="bg-stone-50 p-6 rounded-2xl border border-stone-100">
+                            <h5 class="text-xs font-black text-red-600 uppercase tracking-widest mb-2">Plano de Ação</h5>
+                            <p class="text-stone-600 text-sm leading-relaxed" id="cal-strategy">
+                                Focar no medo de ficar na estrada. Criativos mostrando famílias viajando seguras após revisão. Oferta de Check-up expresso.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Execution -->
+        <section id="execution" class="scroll-mt-24 mb-20">
+            <div class="bg-black text-stone-50 rounded-3xl p-10 md:p-16 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4">
+                    <div class="text-red-600 font-black text-6xl opacity-20">18</div>
+                </div>
+                <h3 class="text-3xl font-black mb-10 flex items-center uppercase tracking-tighter">
+                    <span class="bg-red-600 text-white w-10 h-10 rounded-xl flex items-center justify-center text-xl mr-4 shadow-lg shadow-red-600/50">!</span>
+                    Execução Implacável
+                </h3>
+                <div class="grid md:grid-cols-3 gap-10">
+                    <div class="bg-stone-900 p-8 rounded-2xl border border-stone-800">
+                        <h4 class="font-bold text-red-600 mb-3 uppercase tracking-tighter text-xl">Integração</h4>
+                        <p class="text-stone-400 text-sm leading-relaxed">
+                            O Social Media e o Tráfego Pago precisam falar a mesma língua. O que está em oferta no Ads deve ser a pauta do Reels orgânico.
+                        </p>
+                    </div>
+                    <div class="bg-stone-900 p-8 rounded-2xl border border-stone-800">
+                        <h4 class="font-bold text-red-600 mb-3 uppercase tracking-tighter text-xl">Atendimento</h4>
+                        <p class="text-stone-400 text-sm leading-relaxed">
+                            Lead no WhatsApp precisa ser respondido em até 5 minutos. Tráfego gera oportunidade, o vendedor gera o lucro.
+                        </p>
+                    </div>
+                    <div class="bg-stone-900 p-8 rounded-2xl border border-stone-800">
+                        <h4 class="font-bold text-red-600 mb-3 uppercase tracking-tighter text-xl">Dados Reais</h4>
+                        <p class="text-stone-400 text-sm leading-relaxed">
+                            Mensalmente, cruzar leads com vendas fechadas. Ajustar o orçamento nos serviços que dão mais margem (ex: Alinhamento e Rodas).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-950 border-t-4 border-red-600 py-12 text-center text-stone-400">
+        <div class="mb-4 flex justify-center">
+            <img src="LOGO HORIZONTAL SCA PNEUS.png" alt="SCA Pneus" class="h-12 md:h-14 object-contain">
+        </div>
+        <p class="text-xs uppercase tracking-widest">18 Anos Rodando com Você e Por Você • 2026 Strategic Plan</p>
+    </footer>
+
+    <script>
+        // --- Navigation Logic ---
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                const offset = 100;
+                const bodyRect = document.body.getBoundingClientRect().top;
+                const elementRect = element.getBoundingClientRect().top;
+                const elementPosition = elementRect - bodyRect;
+                const offsetPosition = elementPosition - offset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // --- Data: Calendar ---
+        const calendarData = [
+            { id: 0, month: 'Janeiro', event: 'Férias de Verão', focus: 'Segurança total pré-viagem.', strategy: 'Foco na segurança da família. Revisão de suspensão e pneus novos para a estrada.', icon: '🏖️' },
+            { id: 1, month: 'Fevereiro', event: 'Volta às Aulas', focus: 'Manutenção de rotina escolar.', strategy: 'Promoção de alinhamento e balanceamento. Rodagem econômica para o dia a dia.', icon: '🎒' },
+            { id: 2, month: 'Março', event: 'Mês da Mulher', focus: 'Campanha com a Silvana.', strategy: 'Destaque para a liderança feminina na SCA. Conteúdo focado em transparência e confiança.', icon: '👩' },
+            { id: 3, month: 'Abril', event: 'Páscoa / Outono', focus: 'Check-up de Suspensão.', strategy: 'Preparação para feriados prolongados. Foco em estabilidade e conforto térmico dos pneus.', icon: '🍂' },
+            { id: 4, month: 'Maio', event: 'Mês das Mães', focus: 'Cuidado e Segurança.', strategy: 'Campanha emocional: "Proteja quem te deu a vida". Ofertas em serviços de freio.', icon: '💝' },
+            { id: 5, month: 'Junho', event: 'Inverno/Chuvas', focus: 'Aderência e Pista Molhada.', strategy: 'Urgência! Foco em pneus carecas e riscos de aquaplanagem. Vídeos técnicos de segurança.', icon: '🌧️' },
+            { id: 6, month: 'Julho', event: 'Férias Escolares', focus: 'Revisão e Performance.', strategy: 'Aproveite a folga para cuidar do carro. Campanhas de combos (Pneu + Alinhamento).', icon: '🏎️' },
+            { id: 7, month: 'Agosto', event: 'Dia dos Pais', focus: 'Estética e Rodas Novas.', strategy: 'O presente ideal para o carro do pai. Foco em rodas esportivas e acessórios.', icon: '👔' },
+            { id: 8, month: 'Setembro', event: 'Semana do Cliente', focus: 'Fidelização e Cashback.', strategy: 'Ações exclusivas para quem já é cliente. Bônus em serviços futuros.', icon: '🤝' },
+            { id: 9, month: 'Outubro', event: 'Dia das Crianças', focus: 'Segurança nos Passeios.', strategy: 'Foco em check-up gratuito de itens de segurança (pneus, luzes, freios).', icon: '🎡' },
+            { id: 10, month: 'Novembro', event: 'Black Friday SCA', focus: 'Queima de Estoque Direta.', strategy: 'Criativos agressivos SEM rosto. Preço e facilidade no Pix/Cartão. Foco em conversão bruta.', icon: '🏷️' },
+            { id: 11, month: 'Dezembro', event: 'Natal e Viagens', focus: 'Pneus Novos p/ o Verão.', strategy: 'Silvana agradecendo os 18 anos e convidando para a última revisão do ano.', icon: '🎄' }
+        ];
+
+        // --- Logic: Calendar Rendering ---
+        const monthGrid = document.getElementById('month-grid');
+        const detailCard = document.getElementById('calendar-detail-card');
+        const monthsShort = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
+
+        function renderCalendar() {
+            monthGrid.innerHTML = '';
+            calendarData.forEach((data, index) => {
+                const btn = document.createElement('button');
+                btn.className = `p-4 rounded-xl font-black text-xs transition-all duration-300 border-2 ${index === 0 ? 'active-month shadow-xl scale-105 border-red-600' : 'bg-white text-stone-500 border-stone-100 hover:border-red-600 hover:text-red-600'}`;
+                btn.innerText = monthsShort[index];
+                btn.onclick = () => updateCalendarDetail(index);
+                monthGrid.appendChild(btn);
+            });
+        }
+
+        function updateCalendarDetail(index) {
+            const buttons = monthGrid.children;
+            for (let i = 0; i < buttons.length; i++) {
+                if (i === index) {
+                    buttons[i].className = 'p-4 rounded-xl font-black text-xs transition-all duration-300 border-2 active-month shadow-xl scale-105 border-red-600';
+                } else {
+                    buttons[i].className = 'p-4 rounded-xl font-black text-xs transition-all duration-300 border-2 bg-white text-stone-500 border-stone-100 hover:border-red-600 hover:text-red-600';
+                }
+            }
+
+            detailCard.style.transform = 'scale(0.98)';
+            detailCard.style.opacity = '0';
+            
+            setTimeout(() => {
+                const data = calendarData[index];
+                document.getElementById('cal-month').innerText = data.month;
+                document.getElementById('cal-event').innerText = data.event;
+                document.getElementById('cal-focus').innerText = data.focus;
+                document.getElementById('cal-strategy').innerText = data.strategy;
+                document.getElementById('cal-icon').innerText = data.icon;
+                detailCard.style.transform = 'scale(1)';
+                detailCard.style.opacity = '1';
+            }, 200);
+        }
+
+        // --- Logic: Content Chart ---
+        const contentData = {
+            labels: ['Educativo', 'Serviço/Promo', 'Institucional'],
+            datasets: [{
+                data: [60, 30, 10],
+                backgroundColor: [
+                    '#dc2626', // Red-600
+                    '#1c1917', // Black/Stone-900
+                    '#a8a29e'  // Grey/Stone-400
+                ],
+                hoverOffset: 15,
+                borderWidth: 5,
+                borderColor: '#fafaf9' // Stone-50
+            }]
+        };
+
+        const contentDescriptions = [
+            {
+                title: "Conteúdo Educativo (60%)",
+                desc: "Foco em utilidade. Vídeos rápidos ensinando a olhar o TWI do pneu, como saber se o carro está desalinhado e cuidados com rodas de liga leve."
+            },
+            {
+                title: "Varejo & Serviços (30%)",
+                desc: "Posts de venda direta. Fotos reais do estoque, promoções da semana e vídeos satisfatórios da oficina trabalhando."
+            },
+            {
+                title: "Institucional (10%)",
+                desc: "A imagem da Silvana e os 18 anos da marca. Posts de autoridade, equipe reunida e comemorações importantes."
+            }
+        ];
+
+        function initChart() {
+            const ctx = document.getElementById('contentChart').getContext('2d');
+            const chart = new Chart(ctx, {
+                type: 'doughnut',
+                data: contentData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 25,
+                                font: { 
+                                    size: 12,
+                                    weight: 'bold',
+                                    family: 'ui-sans-serif, system-ui' 
+                                },
+                                usePointStyle: true
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: '#000',
+                            titleFont: { size: 14, weight: 'bold' },
+                            bodyFont: { size: 13 },
+                            padding: 15,
+                            displayColors: false
+                        }
+                    },
+                    onClick: (e, elements) => {
+                        if (elements.length > 0) {
+                            const index = elements[0].index;
+                            updateContentText(index);
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateContentText(index) {
+            const titleEl = document.getElementById('chart-title');
+            const descEl = document.getElementById('chart-desc');
+            const wrapper = document.getElementById('content-details');
+
+            wrapper.style.borderColor = index === 0 ? '#dc2626' : (index === 1 ? '#000' : '#a8a29e');
+            
+            titleEl.style.opacity = '0';
+            descEl.style.opacity = '0';
+            
+            setTimeout(() => {
+                titleEl.innerText = contentDescriptions[index].title;
+                titleEl.style.color = index === 0 ? '#dc2626' : (index === 1 ? '#000' : '#78716c');
+                descEl.innerText = contentDescriptions[index].desc;
+                titleEl.style.opacity = '1';
+                descEl.style.opacity = '1';
+            }, 150);
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCalendar();
+            initChart();
+        });
+
+    </script>
+</body>
+</html>
